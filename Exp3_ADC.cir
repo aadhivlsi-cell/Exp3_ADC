@@ -1,0 +1,16 @@
+* Exp3_ADC (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+r1 vref ref3 10k
+r2 ref3 ref2 10k
+r3 ref2 ref1 10k
+r4 ref1 0 10k
+r5 q1 0 100k
+r6 q0 0 100k
+xu1 vin ref1 vcc 0 d1 adc_cmp
+xu2 vin ref2 vcc 0 d2 adc_cmp
+xu3 vin ref3 vcc 0 d3 adc_cmp
+xu4 d3 d2 d1 0 q1 q0 priority
+v1 vin 0 pwl
+v2 vref 0 4V
+v3 vcc 0 5V
+.end

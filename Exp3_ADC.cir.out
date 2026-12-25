@@ -1,0 +1,29 @@
+* exp3_adc (esim netlist via kicad-cli kicadxml)
+.include adc_cmp.sub
+.include priority.sub
+r1 vref ref3 10k
+r2 ref3 ref2 10k
+r3 ref2 ref1 10k
+r4 ref1 0 10k
+r5 q1 0 100k
+r6 q0 0 100k
+xu1 vin ref1 vcc 0 d1 adc_cmp
+xu2 vin ref2 vcc 0 d2 adc_cmp
+xu3 vin ref3 vcc 0 d3 adc_cmp
+xu4 d3 d2 d1 0 q1 q0 priority
+v1 vin 0 pwl(0 0 5m 4)
+v2 vref 0 4v
+v3 vcc 0 5v
+.save v(vin) v(d3) v(d2) v(d1) v(q1) v(q0) v(ref1) v(ref2) v(ref3) i(v3)
+.option method=gear reltol=1e-5
+.tran 10u 5m 0 10u
+.control
+set width=1000
+set numdgt=9
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

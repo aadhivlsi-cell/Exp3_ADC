@@ -1,0 +1,5 @@
+* Priority D3 > D2 > D1 > D0. D0 and no input both encode zero.
+.subckt priority d3 d2 d1 d0 q1 q0
+Bhi q1 0 V=V(d3)>2.5 ? 5 : (V(d2)>2.5 ? 5 : 0)
+Blo q0 0 V=V(d3)>2.5 ? 5 : (V(d2)>2.5 ? 0 : (V(d1)>2.5 ? 5 : 0))
+.ends priority
