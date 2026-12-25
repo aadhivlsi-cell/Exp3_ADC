@@ -1,6 +1,6 @@
 # 2-bit flash ADC in eSim
 
-**23EVC31 · Mixed Signal IC Laboratory · Experiment 3**
+**23EVC31 · Mixed Signal IC Laboratory · Experiment 3** · [All 7 eSim projects and results](https://github.com/aadhivlsi-cell/Exp3_ADC/blob/main/eSim-Mixed-Signal-IC-Lab.md)
 
 Three comparators and a priority encoder convert a 0–4 V ramp to two bits. Read Q1 first. The output changes from 00 to 01, 10 and 11 at 1, 2 and 3 V.
 
